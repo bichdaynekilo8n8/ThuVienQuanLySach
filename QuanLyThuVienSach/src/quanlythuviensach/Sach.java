@@ -1,6 +1,8 @@
 
 package quanlythuviensach;
 
+import java.time.Year;
+
 public class Sach {
     private String maSach;
     private String tieuDe;
@@ -14,8 +16,8 @@ public class Sach {
         this.maSach = maSach;
         this.tieuDe = tieuDe;
         this.tacGia = tacGia;
-        this.namXuatBan = namXuatBan;
-        this.soLuong = soLuong;
+        setNamXuatBan(namXuatBan);
+        setSoLuong(soLuong);
     }
 
     // Getter
@@ -53,11 +55,25 @@ public class Sach {
     }
 
     public void setNamXuatBan(int namXuatBan) {
-        this.namXuatBan = namXuatBan;
+        int namHienTai = Year.now().getValue();
+
+        if (namXuatBan > 0 && namXuatBan <= namHienTai) {
+            this.namXuatBan = namXuatBan;
+        } else {
+            throw new IllegalArgumentException(
+                "Nam xuat ban khong hop le!"
+            );
+        }
     }
 
     public void setSoLuong(int soLuong) {
-        this.soLuong = soLuong;
+        if (soLuong >= 0) {
+            this.soLuong = soLuong;
+        } else {
+            throw new IllegalArgumentException(
+                "So luong khong duoc am!"
+            );
+        }
     }
 
     // Hien thi thong tin sach
