@@ -1,88 +1,87 @@
-
 package quanlythuviensach;
 
-import java.time.Year;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
-public class Sach {
+public abstract class Sach {
     private String maSach;
-    private String tieuDe;
-    private String tacGia;
-    private int namXuatBan;
+    private LocalDate ngayNhap;
+    private double donGia;
     private int soLuong;
+    private String nhaXuatBan;
 
-    // Constructor
-    public Sach(String maSach, String tieuDe, String tacGia,
-                int namXuatBan, int soLuong) {
-        this.maSach = maSach;
-        this.tieuDe = tieuDe;
-        this.tacGia = tacGia;
-        setNamXuatBan(namXuatBan);
+    public Sach(String maSach, LocalDate ngayNhap, double donGia,
+                int soLuong, String nhaXuatBan) {
+        setMaSach(maSach);
+        setNgayNhap(ngayNhap);
+        setDonGia(donGia);
         setSoLuong(soLuong);
+        setNhaXuatBan(nhaXuatBan);
     }
 
-    // Getter
     public String getMaSach() {
         return maSach;
     }
 
-    public String getTieuDe() {
-        return tieuDe;
+    public LocalDate getNgayNhap() {
+        return ngayNhap;
     }
 
-    public String getTacGia() {
-        return tacGia;
-    }
-
-    public int getNamXuatBan() {
-        return namXuatBan;
+    public double getDonGia() {
+        return donGia;
     }
 
     public int getSoLuong() {
         return soLuong;
     }
 
-    // Setter
+    public String getNhaXuatBan() {
+        return nhaXuatBan;
+    }
+
     public void setMaSach(String maSach) {
-        this.maSach = maSach;
-    }
-
-    public void setTieuDe(String tieuDe) {
-        this.tieuDe = tieuDe;
-    }
-
-    public void setTacGia(String tacGia) {
-        this.tacGia = tacGia;
-    }
-
-    public void setNamXuatBan(int namXuatBan) {
-        int namHienTai = Year.now().getValue();
-
-        if (namXuatBan > 0 && namXuatBan <= namHienTai) {
-            this.namXuatBan = namXuatBan;
-        } else {
-            throw new IllegalArgumentException(
-                "Nam xuat ban khong hop le!"
-            );
+        if (maSach == null || maSach.trim().isEmpty()) {
+            throw new IllegalArgumentException("Ma sach khong duoc rong!");
         }
+        this.maSach = maSach.trim();
+    }
+
+    public void setNgayNhap(LocalDate ngayNhap) {
+        if (ngayNhap == null) {
+            throw new IllegalArgumentException("Ngay nhap khong hop le!");
+        }
+        this.ngayNhap = ngayNhap;
+    }
+
+    public void setDonGia(double donGia) {
+        if (!Double.isFinite(donGia) || donGia < 0) {
+            throw new IllegalArgumentException("Don gia khong hop le!");
+        }
+        this.donGia = donGia;
     }
 
     public void setSoLuong(int soLuong) {
-        if (soLuong >= 0) {
-            this.soLuong = soLuong;
-        } else {
-            throw new IllegalArgumentException(
-                "So luong khong duoc am!"
-            );
+        if (soLuong < 0) {
+            throw new IllegalArgumentException("So luong khong duoc am!");
         }
+        this.soLuong = soLuong;
     }
 
-    // Hien thi thong tin sach
+    public void setNhaXuatBan(String nhaXuatBan) {
+        if (nhaXuatBan == null || nhaXuatBan.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nha xuat ban khong duoc rong!");
+        }
+        this.nhaXuatBan = nhaXuatBan.trim();
+    }
+
+    public abstract double tinhThanhTien();
+
     public void hienThiThongTin() {
         System.out.println("Ma sach: " + maSach);
-        System.out.println("Tieu de: " + tieuDe);
-        System.out.println("Tac gia: " + tacGia);
-        System.out.println("Nam xuat ban: " + namXuatBan);
+        System.out.println("Ngay nhap: " + ngayNhap.format(
+                DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        System.out.printf("Don gia: %.0f VND%n", donGia);
         System.out.println("So luong: " + soLuong);
-        System.out.println("------------------------");
+        System.out.println("Nha xuat ban: " + nhaXuatBan);
     }
 }

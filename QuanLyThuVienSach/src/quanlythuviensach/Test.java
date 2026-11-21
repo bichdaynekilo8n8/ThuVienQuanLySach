@@ -1,28 +1,21 @@
-
 package quanlythuviensach;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Test {
+    private static final Scanner sc = new Scanner(System.in);
+    private static final ArrayList<Sach> danhSachSach = new ArrayList<>();
+    private static final DateTimeFormatter DINH_DANG_NGAY =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                    .withResolverStyle(ResolverStyle.STRICT);
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        // Tao danh sach sach
-        ArrayList<Sach> danhSachSach = new ArrayList<>();
-
-        // Tao doi tuong sach ban dau
-        Sach sach1 = new Sach("001", "Doraemon", "Fujiko F. Fujio", 2020, 50);
-        Sach sach2 = new Sach("002", "Conan", "Gosho Aoyama", 2021, 30);
-        Sach sach3 = new Sach("003", "Dragon Ball", "Akira Toriyama", 2019, 40);
-
-        // Them sach vao ArrayList
-        danhSachSach.add(sach1);
-        danhSachSach.add(sach2);
-        danhSachSach.add(sach3);
-
         int luaChon;
-
         do {
             System.out.println("\n===== QUAN LY THU VIEN SACH =====");
             System.out.println("1. Hien thi danh sach sach");
@@ -30,149 +23,241 @@ public class Test {
             System.out.println("3. Tim kiem sach theo ma");
             System.out.println("4. Cap nhat thong tin sach");
             System.out.println("5. Xoa sach theo ma");
+            System.out.println("6. Tong thanh tien tung loai sach");
+            System.out.println("7. Trung binh don gia sach tham khao");
+            System.out.println("8. Sach giao khoa cua nha xuat ban X");
             System.out.println("0. Thoat");
-            System.out.print("Nhap lua chon: ");
 
-            luaChon = sc.nextInt();
-            sc.nextLine();
-
+            luaChon = nhapSoNguyen("Nhap lua chon: ", 0, 8);
             switch (luaChon) {
                 case 1:
-                    // Hien thi danh sach sach
-                    System.out.println("\n--- DANH SACH SACH ---");
-
-                    if (danhSachSach.isEmpty()) {
-                        System.out.println("Danh sach rong!");
-                    } else {
-                        for (Sach sach : danhSachSach) {
-                            sach.hienThiThongTin();
-                        }
-                    }
+                    hienThiDanhSach();
                     break;
-
                 case 2:
-                    // Them sach moi
-                    System.out.print("Nhap ma sach: ");
-                    String maMoi = sc.nextLine();
-
-                    boolean trungMa = false;
-
-                    for (Sach sach : danhSachSach) {
-                        if (sach.getMaSach().equals(maMoi)) {
-                            trungMa = true;
-                            break;
-                        }
-                    }
-
-                    if (trungMa) {
-                        System.out.println("Ma sach da ton tai!");
-                        break;
-                    }
-
-                    System.out.print("Nhap tieu de: ");
-                    String tieuDe = sc.nextLine();
-
-                    System.out.print("Nhap tac gia: ");
-                    String tacGia = sc.nextLine();
-
-                    System.out.print("Nhap nam xuat ban: ");
-                    int namXuatBan = sc.nextInt();
-
-                    System.out.print("Nhap so luong: ");
-                    int soLuong = sc.nextInt();
-                    sc.nextLine();
-
-                    Sach sachMoi = new Sach(maMoi, tieuDe,
-                                           tacGia, namXuatBan, soLuong);
-
-                    danhSachSach.add(sachMoi);
-
-                    System.out.println("Them sach thanh cong!");
+                    themSach();
                     break;
-
                 case 3:
-                    // Tim kiem sach theo ma
-                    System.out.print("Nhap ma sach can tim: ");
-                    String maTim = sc.nextLine();
-
-                    boolean timThay = false;
-
-                    for (Sach sach : danhSachSach) {
-                        if (sach.getMaSach().equals(maTim)) {
-                            sach.hienThiThongTin();
-                            timThay = true;
-                            break;
-                        }
-                    }
-
-                    if (!timThay) {
-                        System.out.println("Khong tim thay sach!");
-                    }
+                    timKiemSach();
                     break;
-
                 case 4:
-                    // Cap nhat thong tin sach
-                    System.out.print("Nhap ma sach can sua: ");
-                    String maSua = sc.nextLine();
-
-                    boolean daSua = false;
-
-                    for (Sach sach : danhSachSach) {
-                        if (sach.getMaSach().equals(maSua)) {
-                            System.out.print("Nhap tieu de moi: ");
-                            sach.setTieuDe(sc.nextLine());
-
-                            System.out.print("Nhap tac gia moi: ");
-                            sach.setTacGia(sc.nextLine());
-
-                            System.out.print("Nhap nam xuat ban moi: ");
-                            sach.setNamXuatBan(sc.nextInt());
-
-                            System.out.print("Nhap so luong moi: ");
-                            sach.setSoLuong(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.println("Cap nhat thanh cong!");
-                            daSua = true;
-                            break;
-                        }
-                    }
-
-                    if (!daSua) {
-                        System.out.println("Khong tim thay sach!");
-                    }
+                    capNhatSach();
                     break;
-
                 case 5:
-                    // Xoa sach theo ma
-                    System.out.print("Nhap ma sach can xoa: ");
-                    String maXoa = sc.nextLine();
-
-                    Sach sachCanXoa = null;
-
-                    for (Sach sach : danhSachSach) {
-                        if (sach.getMaSach().equals(maXoa)) {
-                            sachCanXoa = sach;
-                            break;
-                        }
-                    }
-
-                    if (sachCanXoa != null) {
-                        danhSachSach.remove(sachCanXoa);
-                        System.out.println("Xoa sach thanh cong!");
-                    } else {
-                        System.out.println("Khong tim thay sach!");
-                    }
+                    xoaSach();
                     break;
-
+                case 6:
+                    tinhTongThanhTien();
+                    break;
+                case 7:
+                    tinhTrungBinhDonGia();
+                    break;
+                case 8:
+                    locSachGiaoKhoaTheoNhaXuatBan();
+                    break;
                 case 0:
                     System.out.println("Ket thuc chuong trinh!");
                     break;
-
                 default:
-                    System.out.println("Lua chon khong hop le!");
+                    break;
             }
-
         } while (luaChon != 0);
+    }
+
+    private static void hienThiDanhSach() {
+        if (danhSachSach.isEmpty()) {
+            System.out.println("Danh sach rong!");
+            return;
+        }
+        for (Sach sach : danhSachSach) {
+            sach.hienThiThongTin();
+        }
+    }
+
+    private static void themSach() {
+        int loai = nhapSoNguyen("Loai sach (1. Giao khoa, 2. Tham khao): ", 1, 2);
+        String maSach;
+        do {
+            maSach = nhapChuoi("Nhap ma sach: ");
+            if (timTheoMa(maSach) == null) {
+                break;
+            }
+            System.out.println("Ma sach da ton tai, vui long nhap lai!");
+        } while (true);
+
+        LocalDate ngayNhap = nhapNgay("Nhap ngay (dd/MM/yyyy): ");
+        double donGia = nhapSoThuc("Nhap don gia: ", 0);
+        int soLuong = nhapSoNguyen("Nhap so luong: ", 0, Integer.MAX_VALUE);
+        String nhaXuatBan = nhapChuoi("Nhap nha xuat ban: ");
+
+        Sach sachMoi;
+        if (loai == 1) {
+            int tinhTrang = nhapSoNguyen("Tinh trang (1. Moi, 2. Cu): ", 1, 2);
+            sachMoi = new SachGiaoKhoa(maSach, ngayNhap, donGia,
+                    soLuong, nhaXuatBan, tinhTrang);
+        } else {
+            double thue = nhapSoThuc("Nhap so tien thue (VND): ", 0);
+            sachMoi = new SachThamKhao(maSach, ngayNhap, donGia,
+                    soLuong, nhaXuatBan, thue);
+        }
+
+        danhSachSach.add(sachMoi);
+        System.out.println("Them sach thanh cong!");
+    }
+
+    private static Sach timTheoMa(String maSach) {
+        for (Sach sach : danhSachSach) {
+            if (sach.getMaSach().equalsIgnoreCase(maSach)) {
+                return sach;
+            }
+        }
+        return null;
+    }
+
+    private static void timKiemSach() {
+        String maSach = nhapChuoi("Nhap ma sach can tim: ");
+        Sach sach = timTheoMa(maSach);
+        if (sach == null) {
+            System.out.println("Khong tim thay sach!");
+        } else {
+            sach.hienThiThongTin();
+        }
+    }
+
+    private static void capNhatSach() {
+        String maSach = nhapChuoi("Nhap ma sach can sua: ");
+        Sach sach = timTheoMa(maSach);
+        if (sach == null) {
+            System.out.println("Khong tim thay sach!");
+            return;
+        }
+
+        // Giu nguyen ma sach va loai sach de tranh trung ma.
+        LocalDate ngayNhap = nhapNgay("Nhap ngay moi (dd/MM/yyyy): ");
+        double donGia = nhapSoThuc("Nhap don gia moi: ", 0);
+        int soLuong = nhapSoNguyen("Nhap so luong moi: ", 0, Integer.MAX_VALUE);
+        String nhaXuatBan = nhapChuoi("Nhap nha xuat ban moi: ");
+
+        sach.setNgayNhap(ngayNhap);
+        sach.setDonGia(donGia);
+        sach.setSoLuong(soLuong);
+        sach.setNhaXuatBan(nhaXuatBan);
+
+        if (sach instanceof SachGiaoKhoa) {
+            int tinhTrang = nhapSoNguyen("Tinh trang moi (1. Moi, 2. Cu): ", 1, 2);
+            ((SachGiaoKhoa) sach).setTinhTrang(tinhTrang);
+        } else if (sach instanceof SachThamKhao) {
+            double thue = nhapSoThuc("Nhap thue moi (VND): ", 0);
+            ((SachThamKhao) sach).setThue(thue);
+        }
+        System.out.println("Cap nhat thanh cong!");
+    }
+
+    private static void xoaSach() {
+        String maSach = nhapChuoi("Nhap ma sach can xoa: ");
+        Sach sach = timTheoMa(maSach);
+        if (sach == null) {
+            System.out.println("Khong tim thay sach!");
+        } else {
+            danhSachSach.remove(sach);
+            System.out.println("Xoa sach thanh cong!");
+        }
+    }
+
+    private static void tinhTongThanhTien() {
+        double tongGiaoKhoa = 0;
+        double tongThamKhao = 0;
+        for (Sach sach : danhSachSach) {
+            if (sach instanceof SachGiaoKhoa) {
+                tongGiaoKhoa += sach.tinhThanhTien();
+            } else if (sach instanceof SachThamKhao) {
+                tongThamKhao += sach.tinhThanhTien();
+            }
+        }
+        System.out.printf("Tong thanh tien sach giao khoa: %.0f VND%n", tongGiaoKhoa);
+        System.out.printf("Tong thanh tien sach tham khao: %.0f VND%n", tongThamKhao);
+    }
+
+    private static void tinhTrungBinhDonGia() {
+        double tongDonGia = 0;
+        int dem = 0;
+        for (Sach sach : danhSachSach) {
+            if (sach instanceof SachThamKhao) {
+                tongDonGia += sach.getDonGia();
+                dem++;
+            }
+        }
+        if (dem == 0) {
+            System.out.println("Chua co sach tham khao!");
+        } else {
+            System.out.printf("Don gia trung binh sach tham khao: %.2f VND%n",
+                    tongDonGia / dem);
+        }
+    }
+
+    private static void locSachGiaoKhoaTheoNhaXuatBan() {
+        String nhaXuatBan = nhapChuoi("Nhap nha xuat ban X: ");
+        int dem = 0;
+        for (Sach sach : danhSachSach) {
+            if (sach instanceof SachGiaoKhoa
+                    && sach.getNhaXuatBan().equalsIgnoreCase(nhaXuatBan)) {
+                sach.hienThiThongTin();
+                dem++;
+            }
+        }
+        if (dem == 0) {
+            System.out.println("Khong co sach giao khoa thuoc nha xuat ban nay!");
+        }
+    }
+
+    private static String nhapChuoi(String thongBao) {
+        while (true) {
+            System.out.print(thongBao);
+            String giaTri = sc.nextLine().trim();
+            if (!giaTri.isEmpty()) {
+                return giaTri;
+            }
+            System.out.println("Khong duoc de trong!");
+        }
+    }
+
+    private static int nhapSoNguyen(String thongBao, int nhoNhat, int lonNhat) {
+        while (true) {
+            System.out.print(thongBao);
+            try {
+                int giaTri = Integer.parseInt(sc.nextLine().trim());
+                if (giaTri >= nhoNhat && giaTri <= lonNhat) {
+                    return giaTri;
+                }
+            } catch (NumberFormatException e) {
+                // Thu nhap lai.
+            }
+            System.out.println("Vui long nhap so nguyen hop le!");
+        }
+    }
+
+    private static double nhapSoThuc(String thongBao, double nhoNhat) {
+        while (true) {
+            System.out.print(thongBao);
+            try {
+                double giaTri = Double.parseDouble(sc.nextLine().trim());
+                if (Double.isFinite(giaTri) && giaTri >= nhoNhat) {
+                    return giaTri;
+                }
+            } catch (NumberFormatException e) {
+                // Thu nhap lai.
+            }
+            System.out.println("Vui long nhap so hop le (dung dau cham cho phan thap phan)!");
+        }
+    }
+
+    private static LocalDate nhapNgay(String thongBao) {
+        while (true) {
+            System.out.print(thongBao);
+            try {
+                return LocalDate.parse(sc.nextLine().trim(), DINH_DANG_NGAY);
+            } catch (DateTimeParseException e) {
+                System.out.println("Ngay khong hop le, vi du: 21/11/2026!");
+            }
+        }
     }
 }
