@@ -7,9 +7,78 @@
 <!-- the Compile on Save feature is turned off for the project. -->
 <!-- You can turn off the Compile on Save (or Deploy on Save) setting -->
 <!-- in the project's Project Properties dialog box.-->
-<project name="QuanLyThuVienSach" default="default" basedir=".">
+<project name="QuanLyThuVienSach" default="default" basedir="."
+         xmlns:if="ant:if" xmlns:unless="ant:unless">
     <description>Builds, tests, and runs the project QuanLyThuVienSach.</description>
     <import file="nbproject/build-impl.xml"/>
+
+    <!-- Override the Java 9+ NetBeans compiler macro here so regenerating
+         build-impl.xml cannot restore -source/-target for this project. -->
+    <target name="-init-macrodef-javac-with-module"
+            depends="-init-ap-cmdline-properties,-init-source-module-properties"
+            if="modules.supported.internal">
+        <macrodef name="javac" uri="http://www.netbeans.org/ns/j2se-project/3">
+            <attribute name="srcdir" default="${src.dir}"/>
+            <attribute name="destdir" default="${build.classes.dir}"/>
+            <attribute name="classpath" default="${javac.classpath}"/>
+            <attribute name="modulepath" default="${javac.modulepath}"/>
+            <attribute name="upgrademodulepath" default="${javac.upgrademodulepath}"/>
+            <attribute name="processorpath" default="${javac.processorpath}"/>
+            <attribute name="processormodulepath" default="${javac.processormodulepath}"/>
+            <attribute name="apgeneratedsrcdir" default="${build.generated.sources.dir}/ap-source-output"/>
+            <attribute name="includes" default="${includes}"/>
+            <attribute name="excludes" default="${excludes}"/>
+            <attribute name="debug" default="${javac.debug}"/>
+            <attribute name="sourcepath" default="${empty.dir}" unless:set="named.module.internal"/>
+            <attribute name="sourcepath" default="${src.dir}" if:set="named.module.internal"/>
+            <attribute name="gensrcdir" default="${empty.dir}"/>
+            <element name="customize" optional="true"/>
+            <sequential>
+                <condition property="warn.excludes.internal">
+                    <and>
+                        <isset property="named.module.internal"/>
+                        <length length="0" string="@{excludes}" trim="true" when="greater"/>
+                    </and>
+                </condition>
+                <echo if:set="warn.excludes.internal" level="warning"
+                      message="The javac excludes are not supported in the JDK 9 Named Module."/>
+                <property name="empty.dir" location="${build.dir}/empty"/>
+                <mkdir dir="${empty.dir}"/>
+                <mkdir dir="@{apgeneratedsrcdir}"/>
+                <condition property="processormodulepath.set">
+                    <resourcecount count="0" when="greater">
+                        <path path="@{processormodulepath}"/>
+                    </resourcecount>
+                </condition>
+                <javac release="${javac.target}" debug="@{debug}" deprecation="${javac.deprecation}"
+                       destdir="@{destdir}" encoding="${source.encoding}" excludes="@{excludes}"
+                       fork="${javac.fork}" includeantruntime="false" includes="@{includes}"
+                       sourcepath="@{sourcepath}" srcdir="@{srcdir}" tempdir="${java.io.tmpdir}">
+                    <src>
+                        <dirset dir="@{gensrcdir}" erroronmissingdir="false">
+                            <include name="*"/>
+                        </dirset>
+                    </src>
+                    <classpath path="@{classpath}"/>
+                    <modulepath path="@{modulepath}"/>
+                    <upgrademodulepath path="@{upgrademodulepath}"/>
+                    <compilerarg line="${javac.profile.cmd.line.arg}"/>
+                    <compilerarg line="${javac.compilerargs}"/>
+                    <compilerarg if:set="processormodulepath.set" value="--processor-module-path"/>
+                    <compilerarg if:set="processormodulepath.set" path="@{processormodulepath}"/>
+                    <compilerarg unless:set="processormodulepath.set" value="-processorpath"/>
+                    <compilerarg unless:set="processormodulepath.set" path="@{processorpath}:${empty.dir}"/>
+                    <compilerarg line="${ap.processors.internal}"/>
+                    <compilerarg line="${annotation.processing.processor.options}"/>
+                    <compilerarg value="-s"/>
+                    <compilerarg path="@{apgeneratedsrcdir}"/>
+                    <compilerarg line="${ap.proc.none.internal}"/>
+                    <customize/>
+                </javac>
+            </sequential>
+        </macrodef>
+    </target>
+
     <!--
 
     There exist several targets which are by default empty and which can be 

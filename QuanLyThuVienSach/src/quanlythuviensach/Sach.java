@@ -3,7 +3,7 @@ package quanlythuviensach;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public abstract class Sach {
+public abstract class Sach implements IThanhtien {
     private String maSach;
     private LocalDate ngayNhap;
     private double donGia;
@@ -74,6 +74,7 @@ public abstract class Sach {
         this.nhaXuatBan = nhaXuatBan.trim();
     }
 
+    @Override
     public abstract double tinhThanhTien();
 
     public void hienThiThongTin() {

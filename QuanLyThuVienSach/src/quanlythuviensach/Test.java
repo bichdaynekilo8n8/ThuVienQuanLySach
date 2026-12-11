@@ -15,6 +15,16 @@ public class Test {
                     .withResolverStyle(ResolverStyle.STRICT);
 
     public static void main(String[] args) {
+        // Du lieu mau de demo ca sach giao khoa moi, cu va sach tham khao.
+        danhSachSach.add(new SachGiaoKhoa("GK01", LocalDate.of(2026, 11, 10),
+                45_000, 10, "NXB Giao Duc", 1));
+        danhSachSach.add(new SachGiaoKhoa("GK02", LocalDate.of(2026, 11, 12),
+                60_000, 6, "NXB Dai Hoc", 2));
+        danhSachSach.add(new SachThamKhao("TK01", LocalDate.of(2026, 11, 15),
+                80_000, 4, "NXB Giao Duc", 8_000));
+        danhSachSach.add(new SachThamKhao("TK02", LocalDate.of(2026, 11, 18),
+                120_000, 3, "NXB Tre", 12_000));
+
         int luaChon;
         do {
             System.out.println("\n===== QUAN LY THU VIEN SACH =====");
@@ -23,7 +33,7 @@ public class Test {
             System.out.println("3. Tim kiem sach theo ma");
             System.out.println("4. Cap nhat thong tin sach");
             System.out.println("5. Xoa sach theo ma");
-            System.out.println("6. Tong thanh tien tung loai sach");
+            System.out.println("6. Tong thanh tien sach trong thu vien");
             System.out.println("7. Trung binh don gia sach tham khao");
             System.out.println("8. Sach giao khoa cua nha xuat ban X");
             System.out.println("0. Thoat");
@@ -164,17 +174,22 @@ public class Test {
     }
 
     private static void tinhTongThanhTien() {
+        double tongThuVien = 0;
         double tongGiaoKhoa = 0;
         double tongThamKhao = 0;
         for (Sach sach : danhSachSach) {
+            // Java gọi công thức tính tiền của đúng loại sách.
+            double thanhTien = sach.tinhThanhTien();
+            tongThuVien += thanhTien;
             if (sach instanceof SachGiaoKhoa) {
-                tongGiaoKhoa += sach.tinhThanhTien();
+                tongGiaoKhoa += thanhTien;
             } else if (sach instanceof SachThamKhao) {
-                tongThamKhao += sach.tinhThanhTien();
+                tongThamKhao += thanhTien;
             }
         }
         System.out.printf("Tong thanh tien sach giao khoa: %.0f VND%n", tongGiaoKhoa);
         System.out.printf("Tong thanh tien sach tham khao: %.0f VND%n", tongThamKhao);
+        System.out.printf("Tong thanh tien tat ca sach: %.0f VND%n", tongThuVien);
     }
 
     private static void tinhTrungBinhDonGia() {
